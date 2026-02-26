@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Chess Move Highlight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-logo">♟</span>
+    <span class="nav-title">Chess Highlight</span>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-btn" id="btn-fen">Load FEN</button>
+    <button class="nav-btn" id="btn-pgn">Load PGN</button>
+    <button class="nav-btn" id="btn-reset">Reset</button>
+    <button class="nav-btn" id="btn-settings">⚙ Settings</button>
+  </div>
+</nav>
+
+<div class="modal-overlay" id="modal-fen">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Load from FEN</h2>
+      <button class="modal-close" data-modal="modal-fen">✕</button>
+    </div>
+    <p class="modal-desc">Paste a FEN string to set up the board position.</p>
+    <textarea id="fen-input" placeholder="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"></textarea>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" data-modal="modal-fen">Cancel</button>
+      <button class="modal-btn-ok" id="btn-fen-ok">Load</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-pgn">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Load from PGN</h2>
+      <button class="modal-close" data-modal="modal-pgn">✕</button>
+    </div>
+    <p class="modal-desc">Paste PGN moves. Board will be set to the final position.</p>
+    <textarea id="pgn-input" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bb5 a6"></textarea>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" data-modal="modal-pgn">Cancel</button>
+      <button class="modal-btn-ok" id="btn-pgn-ok">Load</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-settings">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h2>Settings</h2>
+      <button class="modal-close" data-modal="modal-settings">✕</button>
+    </div>
+    <div class="settings-row">
+      <label class="settings-label">Animate Piece Movement</label>
+      <label class="toggle">
+        <input type="checkbox" id="setting-animate" checked />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div class="settings-row">
+      <label class="settings-label">Show Piece Dot Indicators</label>
+      <label class="toggle">
+        <input type="checkbox" id="setting-dots" checked />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div class="settings-row">
+      <label class="settings-label">Show Coordinates</label>
+      <label class="toggle">
+        <input type="checkbox" id="setting-coords" checked />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-ok" data-modal="modal-settings">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-promo">
+  <div class="modal modal-sm promo-modal">
+    <div class="modal-header">
+      <h2 id="promo-title">Pawn Promotion</h2>
+    </div>
+    <p class="modal-desc">Choose a piece to promote to:</p>
+    <div class="promo-choices" id="promo-choices">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-error">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h2>Error</h2>
+      <button class="modal-close" data-modal="modal-error">✕</button>
+    </div>
+    <p class="modal-desc" id="error-msg">Invalid input.</p>
+    <div class="modal-footer">
+      <button class="modal-btn-ok" data-modal="modal-error">OK</button>
+    </div>
+  </div>
+</div>
+
+<main class="main-layout">
+  <div class="board-wrapper" id="board-wrapper">
+    <div class="board-container" id="board-container">
+      <div id="chessboard"></div>
+    </div>
+  </div>
+
+  <aside class="side-panel">
+    <div class="panel-section">
+      <h3 class="panel-title">Controls</h3>
+      <div class="control-row">
+        <button class="ctrl-btn" id="btn-undo">◀ Undo</button>
+        <button class="ctrl-btn" id="btn-redo">Redo ▶</button>
+      </div>
+      <button class="ctrl-btn full" id="btn-flip">⇅ Flip Board</button>
+    </div>
+
+    <div class="panel-section">
+      <h3 class="panel-title">Piece Colors</h3>
+      <div class="legend" id="piece-legend"></div>
+    </div>
+
+    <div class="panel-section">
+      <h3 class="panel-title">Selected Piece</h3>
+      <div class="selected-info" id="selected-info">
+        <span class="no-select">Click a piece to see its moves</span>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h3 class="panel-title">Move History</h3>
+      <div class="move-history" id="move-history">—</div>
+    </div>
+  </aside>
+</main>
+
+<script src="chess.js"></script>
+</body>
+</html>
