@@ -20,6 +20,8 @@
     <button class="nav-btn" id="btn-pgn">Load PGN</button>
     <button class="nav-btn" id="btn-reset">Reset</button>
     <button class="nav-btn" id="btn-settings">⚙ Settings</button>
+    <button class="nav-btn nav-btn-rec white" id="btn-rec-white">♙ Best for White</button>
+    <button class="nav-btn nav-btn-rec black" id="btn-rec-black">♟ Best for Black</button>
   </div>
 </nav>
 
@@ -112,9 +114,14 @@
 </div>
 
 <main class="main-layout">
+
   <div class="board-wrapper" id="board-wrapper">
-    <div class="board-container" id="board-container">
-      <div id="chessboard"></div>
+    <div class="board-area">
+      <div id="check-status" class="status-bar"></div>
+      <div class="board-container" id="board-container">
+        <div id="chessboard"></div>
+      </div>
+      <div id="rec-panel" class="rec-panel"></div>
     </div>
   </div>
 
@@ -147,6 +154,7 @@
   </aside>
 </main>
 
+<script src="engine.js"></script>
 <script src="chess.js"></script>
 </body>
 </html>
